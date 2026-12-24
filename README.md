@@ -33,9 +33,9 @@ says.
 Every release gives the APK's SHA-256. Compare it with the file you have:
 
 ```bash
-sha256sum echopi-v2.2.1.apk        # Linux
-shasum -a 256 echopi-v2.2.1.apk    # macOS
-certutil -hashfile echopi-v2.2.1.apk SHA256   # Windows
+sha256sum echopi-v1.0.0.apk        # Linux
+shasum -a 256 echopi-v1.0.0.apk    # macOS
+certutil -hashfile echopi-v1.0.0.apk SHA256   # Windows
 ```
 
 If it does not match the release notes, the file is not the one published —
@@ -44,10 +44,10 @@ delete it and download again.
 To check who signed it, not just that the bytes are intact:
 
 ```bash
-apksigner verify --print-certs echopi-v2.2.1.apk
+apksigner verify --print-certs echopi-v1.0.0.apk
 ```
 
-From v2.1.0 onward the signing certificate is:
+The signing certificate is:
 
 ```
 Subject: C=EG, L=Cairo, O=Echo Pi, OU=Platform, CN=Echo Pi
@@ -57,24 +57,30 @@ SHA-256: 5A:1D:58:14:3D:32:1D:2F:20:A5:AA:18:35:F0:41:CC:27:16:ED:89:D3:B1:FD:49
 Anything that claims to be Echo Pi and shows a different certificate was not
 built by us.
 
-## Updating from v2.0.1 or earlier
+## Updating to 1.0.0 — uninstall first, everyone
 
-**v2.0.1 and every release before it were signed with Android's debug key, not
-the Echo Pi key.** Android refuses an update when the signing certificate
-changes, so installing v2.1.0 or newer over one of them fails with "App not
-installed" or `INSTALL_FAILED_UPDATE_INCOMPATIBLE`.
+**1.0.0 is a fresh start with a stable signature and version code 1.** If you
+already have Echo Pi on your phone — whatever version it is — installing
+1.0.0 over it will fail, because Android refuses an install whose version
+code goes backwards (and, for the oldest test builds, whose signing
+certificate changed).
 
-If you have one of those versions, uninstall the app first and then install the
-new one. **Uninstalling deletes the app's local data**, so anything kept only on
-the device is lost; what is stored in your Echo Pi account comes back when you
+So, in this order:
+
+1. Uninstall Echo Pi from your device.
+2. Download 1.0.0 from [echopi314.com](https://echopi314.com/download) and
+   install it.
+
+**Uninstalling deletes the app's local data**, so anything kept only on the
+device is lost; what is stored in your Echo Pi account comes back when you
 sign in.
 
-This applies once. From v2.1.0 onward every release uses the same key, so
-updates install over each other normally.
+This is a one-time step. Every update after 1.0.0 uses the same key and a
+higher version code, so updates install over each other normally.
 
 ## Permissions the app declares
 
-Read from the v2.2.0 manifest. This is what each permission lets an Android app
+Read from the app manifest. This is what each permission lets an Android app
 do; it is not a statement about which Echo Pi feature uses it.
 
 | Permission | What it allows |
@@ -98,8 +104,9 @@ Google Play updates itself.
 ## Versions
 
 Each release's notes list the change, the APK's SHA-256, its size in bytes and
-its Android version code. The version code increases by one each release:
-v1.0.0 is 1 and v2.2.1 is 7.
+its Android version code. 1.0.0 is version code 1; the version code increases
+by one each release after it. The earlier test builds were removed when 1.0.0
+was published.
 
 ## Support
 
